@@ -71,9 +71,7 @@ export function LoadingScreen() {
             <motion.span
               className="text-gradient-accent select-none text-7xl font-semibold tracking-[-0.04em]"
               initial={{ opacity: 0, scale: 0.86 }}
-              animate={
-                gathered ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.86 }
-              }
+              animate={gathered ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.86 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
             >
               SS
