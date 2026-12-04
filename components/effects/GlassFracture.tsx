@@ -21,7 +21,7 @@ import type { MotionValue } from "framer-motion";
 // in percentages of the overlay. Hand-placed rather than random so the pattern
 // reads as deliberate — an off-centre impact looks more like struck glass than
 // a centred starburst does.
-const IMPACT = { x: 44, y: 49 };
+const IMPACT = { x: 44, y: 33 };
 const RIM: ReadonlyArray<readonly [number, number]> = [
   [0, 0],
   [31, 0],
@@ -60,7 +60,7 @@ const SHARDS: Shard[] = RIM.map((p, i) => {
     uy: dy / len,
     spin: (i % 2 === 0 ? 1 : -1) * (6 + ((i * 5) % 11)),
     delay: ((i * 3) % 7) / 40,
-    tint: 0.028 + ((i * 7) % 5) * 0.009,
+    tint: 0.05 + ((i * 7) % 5) * 0.022,
   };
 });
 
@@ -87,7 +87,7 @@ export function GlassFracture({ className }: { className?: string }) {
       // Intact while the sheet sits low on screen; gone by the time it has
       // risen through the upper third, so the glass never competes with the
       // project cards for attention.
-      const p = (vh * 0.92 - top) / (vh * 0.62);
+      const p = (vh * 0.95 - top) / (vh * 0.78);
       progress.set(Math.min(1, Math.max(0, p)));
     };
     read();
@@ -110,14 +110,13 @@ export function GlassFracture({ className }: { className?: string }) {
       ref={hostRef}
       aria-hidden
       className={[
-        // Straddles the join between the previous section and this one. The
-        // sheet is tall so the fracture has room to travel, but the mask keeps
-        // the visible band inside the ~256px of empty space at the join:
-        // covering the heading drew crack lines through the most important
-        // line of type in the section, and sitting higher drew them across the
-        // experience cards instead.
-        "pointer-events-none absolute inset-x-0 top-[-22vh] z-[2] h-[44vh] select-none overflow-hidden",
-        "[mask-image:linear-gradient(180deg,transparent_0%,black_28%,black_70%,transparent_100%)]",
+        // Covers the top of the section outright. Confined to the empty gap at
+        // the join it had nothing to be glass *on*, and read as a few stray
+        // lines rather than a surface — so it now lies over the content, as
+        // glass does. Type stays legible because the panes are translucent and
+        // the sheet is gone before anything is being read.
+        "pointer-events-none absolute inset-x-0 top-0 z-[2] h-[88vh] select-none overflow-hidden",
+        "[mask-image:linear-gradient(180deg,black_0%,black_62%,transparent_100%)]",
         className ?? "",
       ].join(" ")}
     >
@@ -142,7 +141,18 @@ export function GlassFracture({ className }: { className?: string }) {
             </defs>
             <g
               stroke="url(#gf-crack)"
-              strokeWidth="0.26"
+              strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
+              fill="none"
+              opacity="0.3"
+            >
+              {RIM.map(([x, y], i) => (
+                <line key={`glow-${i}`} x1={IMPACT.x} y1={IMPACT.y} x2={x} y2={y} />
+              ))}
+            </g>
+            <g
+              stroke="url(#gf-crack)"
+              strokeWidth="0.5"
               vectorEffect="non-scaling-stroke"
               fill="none"
             >
@@ -150,7 +160,8 @@ export function GlassFracture({ className }: { className?: string }) {
                 <line key={i} x1={IMPACT.x} y1={IMPACT.y} x2={x} y2={y} />
               ))}
             </g>
-            <circle cx={IMPACT.x} cy={IMPACT.y} r="0.6" fill="#e9d5ff" opacity="0.9" />
+            <circle cx={IMPACT.x} cy={IMPACT.y} r="1.5" fill="#e9d5ff" opacity="0.5" />
+            <circle cx={IMPACT.x} cy={IMPACT.y} r="0.6" fill="#ffffff" opacity="0.95" />
           </motion.svg>
         </>
       )}
@@ -177,7 +188,10 @@ function Pane({ shard, progress }: { shard: Shard; progress: MotionValue<number>
         rotate,
         opacity,
         willChange: "transform, opacity",
-        background: `linear-gradient(135deg, rgba(255,255,255,${shard.tint + 0.03}) 0%, rgba(255,255,255,0.008) 46%, rgba(255,255,255,${shard.tint}) 100%)`,
+        // Two bright corners with a near-clear middle: the specular highlight
+        // is what makes a flat fill read as a sheet of glass.
+        background: `linear-gradient(135deg, rgba(255,255,255,${(shard.tint + 0.055).toFixed(3)}) 0%, rgba(255,255,255,0.012) 48%, rgba(255,255,255,${shard.tint.toFixed(3)}) 100%)`,
+        boxShadow: `inset 0 0 36px -14px rgba(255,255,255,0.18)`,
       }}
     />
   );
