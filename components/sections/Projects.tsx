@@ -35,7 +35,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/effects/Reveal";
 import { Sparkle } from "@/components/effects/Sparkle";
-import { GlassFracture } from "@/components/effects/GlassFracture";
 import { TechPill } from "@/components/ui/TechPill";
 import { assetPath, cn } from "@/lib/utils";
 import { projects, type Project } from "@/lib/data";
@@ -112,9 +111,6 @@ export function Projects() {
 
   return (
     <section id="projects" className="relative scroll-mt-24 py-32">
-      {/* The one signature moment on the page. Sits at the seam into Projects
-          rather than over the hero, which is carrying the first impression. */}
-      <GlassFracture />
       <div className="container-tight">
         <SectionHeader
           label="04 · Projects"
