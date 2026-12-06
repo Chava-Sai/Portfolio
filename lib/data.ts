@@ -7,13 +7,13 @@
 export const personal = {
   name: "Srinivasa Sai Chava",
   initials: "SC",
-  title: "M.S. Artificial Intelligence · AI/ML Engineer · NLP · Computer Vision",
+  title: "AI/ML Engineer · NLP · Computer Vision · Retrieval-Augmented Generation",
   tagline:
     "Building production-focused AI systems across ML/DL, NLP, computer vision and retrieval-augmented generation, at the point where research turns into something that ships.",
-  location: "Boston, MA · Open to relocation",
+  location: "Bengaluru, India · Open to relocation within India",
   email: "srinivassaichava@gmail.com",
   phone: "+1 (857) 498-5012",
-  availability: "Open to Summer 2027 AI/ML and Research Internships",
+  availability: "Available immediately for AI/ML, GenAI and NLP roles",
   roles: [
     "AI/ML Engineer",
     "NLP Engineer",
@@ -33,9 +33,10 @@ export const personal = {
 export const education = [
   {
     school: "Boston University",
-    degree: "Master of Science in Artificial Intelligence",
+    degree: "M.S. coursework in Artificial Intelligence",
     location: "Boston, MA",
-    period: "Sep 2025 – Expected Dec 2026",
+    period: "Fall 2025 – Spring 2026 · GPA 3.78/4.00",
+    status: "Degree in progress · currently on approved leave",
     courses: [
       "Machine Learning",
       "Reinforcement Learning",
@@ -48,6 +49,7 @@ export const education = [
     degree: "B.Tech. in Data Science and Artificial Intelligence",
     location: "Dharwad, India",
     period: "Nov 2021 – May 2025 · CGPA 7.93/10",
+    status: "Completed",
     courses: [
       "Multilingual NLP",
       "Computer Vision",
@@ -120,11 +122,11 @@ export const experience = [
     role: "Technical Project Manager",
     company: "BU Spark!",
     location: "Boston, MA",
-    period: "Sep 2026 – Present",
+    period: "Sep – Nov 2026",
     summary:
-      "Selected as Technical Project Manager for DS 549 (Machine Learning Practicum), supporting client-sponsored ML projects delivered by student teams.",
+      "Coordinated three client-sponsored projects: web-to-knowledge MCP, regulatory-document RAG, and speech-enabled insurance navigation.",
     bullets: [
-      "Upcoming responsibilities include technical scoping, code review, and student-team support for client-sponsored ML projects.",
+      "Technical project management for DS 549 (Machine Learning Practicum): scoping and review across the three student teams.",
     ],
     stack: ["Code Review", "Scrum", "GitHub", "Mentoring"],
     logo: "/logos/BU-spark.png",
@@ -135,7 +137,7 @@ export const experience = [
     location: "Remote",
     period: "May 2026 – Aug 2026",
     summary:
-      "Worked within the AGS Astra platform team to design and develop internal AI-powered tools for solar operations and O&M teams.",
+      "Built Astra AI, the AGS platform's document-grounded assistant, and the internal AI tooling around it for solar operations and O&M teams.",
     bullets: [
       "Designed and implemented RAG pipelines for enterprise knowledge retrieval using LangChain, vector databases, and OpenAI LLMs.",
       "Built REST API backends with FastAPI including authentication, role-based access control, and async task processing.",
@@ -218,63 +220,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "violence-detection",
-    title: "Weakly-Supervised Violence Event Detection and Temporal Localization",
-    subtitle: "Weakly supervised video · VideoMAE-B · UCF-Crime",
+    slug: "hatelens",
+    title: "HateLens — Hierarchical Tamil Hate-Speech Detection",
+    subtitle: "DravidianCodeMix 2026 · 1st of 9 ranked teams",
     problem:
-      "Frame-level violence annotations are prohibitively expensive, so detectors have to learn from video-level tags alone — and most reported numbers come from a single seed on a single dataset, which hides how brittle they are.",
+      "Tamil code-mixed hate speech is labelled across five hierarchy levels, and the rare classes at the deeper levels collapse under a single flat classifier.",
     solution:
-      "Built a weakly supervised pipeline on frozen VideoMAE-B features with RTFM-style multiple-instance learning, then measured it across three seeds and transferred one checkpoint to three unseen datasets with no retraining.",
+      "Combined fine-tuned MuRIL and XLM-R encoders with QLoRA-adapted 7B models, using factorized classification heads, prior-based calibration and per-level ensembles to hold up on the sparse classes.",
     highlights: [
-      "0.922 mean AUC on the UCF-Crime violence subset across three seeds (s.d. 0.010).",
-      "Single-checkpoint transfer reached 0.836 AUC on XD-Violence and 0.862 on RWF-2000 without retraining.",
-      "ShanghaiTech exposed a domain-shift failure at 0.371 AUC, which bounds what the model can claim.",
+      "Ranked 1st of 9 ranked teams in DravidianCodeMix 2026 Subtask 1 (Tamil).",
+      "0.4603 official-test mean macro-F1 across five hierarchy levels.",
+      "Accepted working notes for DravidianCodeMix @ FIRE 2026.",
     ],
-    stack: ["Python", "PyTorch", "OpenCV", "NumPy", "Pandas"],
+    stack: ["Python", "PyTorch", "Hugging Face", "QLoRA", "XLM-R"],
     metrics: [
-      { label: "UCF-Crime AUC", value: "0.922" },
-      { label: "3-seed s.d.", value: "± 0.010" },
-      { label: "RWF-2000", value: "0.862" },
+      { label: "Leaderboard", value: "1st / 9" },
+      { label: "Mean macro-F1", value: "0.4603" },
+      { label: "Hierarchy levels", value: "5" },
     ],
     links: [
       {
-        label: "GitHub",
-        href: "https://github.com/Chava-Sai/frozen-videomae-weakly-supervised",
+        label: "Competition",
+        href: "https://www.codabench.org/competitions/15232/",
       },
     ],
-    featured: true,
-    category: "AI / ML",
-    accentHue: 265,
-    image: "/projects/ivc.png",
-  },
-  {
-    slug: "codemix-rag",
-    title: "Faithful but Wrong — Silent Failure in Code-Mixed RAG",
-    subtitle: "Romanized code-mixed retrieval · ta · te · hi · 421 validated queries",
-    problem:
-      "Hundreds of millions of people type their own language in Latin script, mixing in English, and retrieval-augmented generation handles it badly. Worse, the faithfulness metrics production systems watch cannot see the damage: they score an answer against the passages that were retrieved, which says nothing about whether the right passages were retrieved at all.",
-    solution:
-      "Built a 421-query testbed in Tamil, Telugu and Hindi with every romanized query validated by a native speaker, then measured what romanization costs end to end — retrieval, answer correctness, and both lexical groundedness and NLI faithfulness — across dense encoders and BM25, and tested rule-based transliteration, LLM rewriting and reciprocal rank fusion as mitigations.",
-    highlights: [
-      "Romanizing a query costs more than asking it in a different language altogether.",
-      "Answer correctness falls 21.6 points while lexical groundedness does not move at all.",
-      "NLI faithfulness is three to five times less sensitive to the same intervention.",
-      "421/421 rows human-validated at 96.4% annotator agreement.",
-    ],
-    stack: ["Python", "PyTorch", "Hugging Face", "RAG", "BM25", "Transformers"],
-    metrics: [
-      { label: "Correctness drop", value: "21.6 pts" },
-      { label: "Human agreement", value: "96.4%" },
-      { label: "Faithfulness lag", value: "3–5×" },
-    ],
-    links: [],
     category: "Research",
-    accentHue: 0,
-    image: "/projects/codemix-rag.svg",
-    architectureImage: "/projects/codemix-rag-architecture.png",
-    architectureWidth: 2400,
-    architectureHeight: 840,
-    architectureOnWhite: true,
+    accentHue: 150,
+    image: "/projects/hatelens.svg",
   },
   {
     slug: "rag-faithfulness",
@@ -310,6 +282,89 @@ export const projects: Project[] = [
     architectureHeight: 1000,
   },
   {
+    slug: "codemix-rag",
+    title: "Faithful but Wrong — Silent Failure in Code-Mixed RAG",
+    subtitle: "Romanized code-mixed retrieval · ta · te · hi · 421 validated queries",
+    problem:
+      "Hundreds of millions of people type their own language in Latin script, mixing in English, and retrieval-augmented generation handles it badly. Worse, the faithfulness metrics production systems watch cannot see the damage: they score an answer against the passages that were retrieved, which says nothing about whether the right passages were retrieved at all.",
+    solution:
+      "Built a 421-query testbed in Tamil, Telugu and Hindi with every romanized query validated by a native speaker, then measured what romanization costs end to end — retrieval, answer correctness, and both lexical groundedness and NLI faithfulness — across dense encoders and BM25, and tested rule-based transliteration, LLM rewriting and reciprocal rank fusion as mitigations.",
+    highlights: [
+      "Romanizing a query costs more than asking it in a different language altogether.",
+      "Answer correctness falls 21.6 points while lexical groundedness does not move at all.",
+      "NLI faithfulness is three to five times less sensitive to the same intervention.",
+      "421/421 rows human-validated at 96.4% annotator agreement.",
+    ],
+    stack: ["Python", "PyTorch", "Hugging Face", "RAG", "BM25", "Transformers"],
+    metrics: [
+      { label: "Correctness drop", value: "21.6 pts" },
+      { label: "Human agreement", value: "96.4%" },
+      { label: "Faithfulness lag", value: "3–5×" },
+    ],
+    links: [],
+    category: "Research",
+    accentHue: 0,
+    image: "/projects/codemix-rag.svg",
+    architectureImage: "/projects/codemix-rag-architecture.png",
+    architectureWidth: 2400,
+    architectureHeight: 840,
+    architectureOnWhite: true,
+  },
+  {
+    slug: "violence-detection",
+    title: "Weakly-Supervised Violence Event Detection and Temporal Localization",
+    subtitle: "Weakly supervised video · VideoMAE-B · UCF-Crime",
+    problem:
+      "Frame-level violence annotations are prohibitively expensive, so detectors have to learn from video-level tags alone — and most reported numbers come from a single seed on a single dataset, which hides how brittle they are.",
+    solution:
+      "Built a weakly supervised pipeline on frozen VideoMAE-B features with RTFM-style multiple-instance learning, then measured it across three seeds and transferred one checkpoint to three unseen datasets with no retraining.",
+    highlights: [
+      "0.922 mean AUC on the UCF-Crime violence subset across three seeds (s.d. 0.010).",
+      "Single-checkpoint transfer reached 0.836 AUC on XD-Violence and 0.862 on RWF-2000 without retraining.",
+      "ShanghaiTech exposed a domain-shift failure at 0.371 AUC, which bounds what the model can claim.",
+    ],
+    stack: ["Python", "PyTorch", "OpenCV", "NumPy", "Pandas"],
+    metrics: [
+      { label: "UCF-Crime AUC", value: "0.922" },
+      { label: "3-seed s.d.", value: "± 0.010" },
+      { label: "RWF-2000", value: "0.862" },
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/Chava-Sai/frozen-videomae-weakly-supervised",
+      },
+    ],
+    featured: true,
+    category: "AI / ML",
+    accentHue: 265,
+    image: "/projects/ivc.png",
+  },
+  {
+    slug: "auto-grader",
+    title: "AI Auto Grader — Automated Assignment Grading with LLMs",
+    subtitle: "Multimodal RAG · OCR + vision · three LLM providers",
+    problem:
+      "Grading mixed-format submissions by hand is slow and inconsistent, and a naive LLM grader drifts badly from the instructor's own marks.",
+    solution:
+      "Built a full-stack grading system using OCR and vision extraction, ChromaDB lecture retrieval, and OpenAI, Claude and Gemini models, then calibrated it against real instructor marks.",
+    highlights: [
+      "Processes real PDF, PPTX and XLSX submissions in about 3 minutes each, excluding instructor review.",
+      "Runs at roughly $0.03 per submission across three LLM providers.",
+      "Calibration reduced the observed AI–instructor grading gap from 14 points to 2.",
+    ],
+    stack: ["Python", "Flask", "ChromaDB", "RAG", "OpenAI", "Gemini"],
+    metrics: [
+      { label: "Per submission", value: "~3 min" },
+      { label: "Unit cost", value: "$0.03" },
+      { label: "Grading gap", value: "14 → 2" },
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/BU-Spark/ml-bu-autograder" }],
+    category: "AI / ML",
+    accentHue: 210,
+    image: "/projects/AI_Auto_Grader.png",
+  },
+  {
     slug: "parksure",
     title: "ParkSure — Read the Whole Pole, Know If You Can Park",
     subtitle: "Android · Kotlin · Jetpack Compose · Gemini · on-device first",
@@ -336,59 +391,6 @@ export const projects: Project[] = [
     architectureImage: "/projects/parksure-architecture.svg",
     architectureWidth: 2000,
     architectureHeight: 1040,
-  },
-  {
-    slug: "hatelens",
-    title: "HateLens — Hierarchical Tamil Hate-Speech Detection",
-    subtitle: "DravidianCodeMix 2026 · 1st of 9 ranked teams",
-    problem:
-      "Tamil code-mixed hate speech is labelled across five hierarchy levels, and the rare classes at the deeper levels collapse under a single flat classifier.",
-    solution:
-      "Combined fine-tuned MuRIL and XLM-R encoders with QLoRA-adapted 7B models, using factorized classification heads, prior-based calibration and per-level ensembles to hold up on the sparse classes.",
-    highlights: [
-      "Ranked 1st of 9 ranked teams in DravidianCodeMix 2026 Subtask 1 (Tamil).",
-      "0.4603 official-test mean macro-F1 across five hierarchy levels.",
-      "Working notes submitted to DravidianCodeMix @ FIRE 2026 and currently under review.",
-    ],
-    stack: ["Python", "PyTorch", "Hugging Face", "QLoRA", "XLM-R"],
-    metrics: [
-      { label: "Leaderboard", value: "1st / 9" },
-      { label: "Mean macro-F1", value: "0.4603" },
-      { label: "Hierarchy levels", value: "5" },
-    ],
-    links: [
-      {
-        label: "Competition",
-        href: "https://www.codabench.org/competitions/15232/",
-      },
-    ],
-    category: "Research",
-    accentHue: 150,
-    image: "/projects/hatelens.svg",
-  },
-  {
-    slug: "auto-grader",
-    title: "AI Auto Grader — Automated Assignment Grading with LLMs",
-    subtitle: "Multimodal RAG · OCR + vision · three LLM providers",
-    problem:
-      "Grading mixed-format submissions by hand is slow and inconsistent, and a naive LLM grader drifts badly from the instructor's own marks.",
-    solution:
-      "Built a full-stack grading system using OCR and vision extraction, ChromaDB lecture retrieval, and OpenAI, Claude and Gemini models, then calibrated it against real instructor marks.",
-    highlights: [
-      "Processes real PDF, PPTX and XLSX submissions in about 3 minutes each, excluding instructor review.",
-      "Runs at roughly $0.03 per submission across three LLM providers.",
-      "Calibration reduced the observed AI–instructor grading gap from 14 points to 2.",
-    ],
-    stack: ["Python", "Flask", "ChromaDB", "RAG", "OpenAI", "Gemini"],
-    metrics: [
-      { label: "Per submission", value: "~3 min" },
-      { label: "Unit cost", value: "$0.03" },
-      { label: "Grading gap", value: "14 → 2" },
-    ],
-    links: [{ label: "GitHub", href: "https://github.com/BU-Spark/ml-bu-autograder" }],
-    category: "AI / ML",
-    accentHue: 210,
-    image: "/projects/AI_Auto_Grader.png",
   },
   {
     slug: "sidewalk-validator",
@@ -521,7 +523,7 @@ export const research = [
       "HateLens@DravidianCodeMix 2026: Hierarchical Hate and Hope Speech Detection in Dravidian Languages",
     venue: "Working notes · DravidianCodeMix shared task, FIRE 2026",
     year: "2026",
-    doi: "Under review",
+    doi: "Accepted working notes",
     href: "https://www.codabench.org/competitions/15232/",
     abstract:
       "Ranked 1st of 9 ranked teams in Subtask 1 for Tamil with 0.4603 mean macro-F1 across five hierarchy levels, combining fine-tuned MuRIL and XLM-R encoders with QLoRA-adapted 7B models, factorized heads and prior-based calibration.",
@@ -559,7 +561,7 @@ export const inFlight = [
   {
     label: "HateLens working notes",
     detail: "DravidianCodeMix @ FIRE 2026",
-    status: "Under review",
+    status: "Accepted",
   },
 ] as const;
 
@@ -633,6 +635,6 @@ export const githubStats = {
     { label: "Public repos", value: "20+" },
     { label: "Languages", value: "Python · TS · Dart" },
     { label: "Focus", value: "AI · NLP · Vision" },
-    { label: "Open to", value: "Research · Internships" },
+    { label: "Open to", value: "AI/ML · GenAI · NLP" },
   ],
 } as const;

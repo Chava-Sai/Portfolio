@@ -117,7 +117,7 @@ export function Contact() {
               <span className="text-gradient-accent">together.</span>
             </>
           }
-          description="Open to Summer 2027 AI/ML and research internships, PhD opportunities, research collaborations, and conversations about low-resource NLP. Drop a note and I'll respond within 24 hours."
+          description="Available immediately for AI/ML, GenAI and NLP roles, and open to relocation within India. Also up for research collaborations and conversations about low-resource NLP. Drop a note and I'll respond within 24 hours."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -289,7 +289,7 @@ export function Contact() {
                   <Field
                     label="Subject"
                     name="subject"
-                    placeholder="Internship opportunity · Research collab · Chat"
+                    placeholder="Role opportunity · Research collab · Chat"
                     optional
                     hue={305}
                   />

@@ -88,13 +88,15 @@ export function Projects() {
     const remaining = filtered.filter((p) => p.slug !== featured?.slug);
     // Explicit rail ordering — slugs not in the list keep their relative order
     // and are appended at the front, while listed slugs render in this exact
-    // sequence (question-paper-t5 stays pinned to the very end).
+    // sequence. HateLens and the two RAG-evaluation projects lead; VideoMAE is
+    // the All spotlight, so it is not listed here and stays at the front of
+    // every other view.
     const RAIL_ORDER: ReadonlyArray<string> = [
-      "codemix-rag",
-      "rag-faithfulness",
-      "parksure",
       "hatelens",
+      "rag-faithfulness",
+      "codemix-rag",
       "auto-grader",
+      "parksure",
       "sidewalk-validator",
       "transit-equity",
       "fakehate",

@@ -57,16 +57,17 @@ export function About() {
                 </p>
                 <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <MapPin className="h-3 w-3" />
-                  Boston, MA
+                  Bengaluru, India
                 </p>
               </div>
             </div>
 
             <p>
-              I&apos;m an M.S. Artificial Intelligence student at{" "}
-              <span className="font-semibold text-foreground">Boston University</span>,
-              working across multilingual NLP, computer vision and retrieval-augmented
-              systems. My work runs from shared-task research — a first-place finish on
+              I&apos;m an AI/ML engineer working across multilingual NLP, computer vision
+              and retrieval-augmented systems, with M.S. coursework in Artificial
+              Intelligence from{" "}
+              <span className="font-semibold text-foreground">Boston University</span>. My
+              work runs from shared-task research — a first-place finish on
               DravidianCodeMix 2026 and papers in the ACL Anthology — to RAG pipelines and
               FastAPI backends built for a solar operations team.
             </p>
@@ -123,7 +124,7 @@ export function About() {
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3 w-3 text-amber-300" />
-                  Boston, MA
+                  Bengaluru, India
                 </span>
                 <span className="text-foreground/80">Boston University</span>
               </figcaption>
@@ -250,6 +251,9 @@ function EducationCard({
         </div>
         <p className="mt-1.5 text-sm text-muted-foreground">
           {edu.degree} · {edu.location}
+        </p>
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+          {edu.status}
         </p>
 
         {/* Tesla "road" — animated dashed line that runs across the card */}

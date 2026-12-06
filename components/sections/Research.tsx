@@ -24,7 +24,7 @@ export function Research() {
               journals.
             </>
           }
-          description="Workshop papers in the ACL Anthology on code-mixed hate speech and writing style classification, plus shared task working notes currently under review."
+          description="Workshop papers in the ACL Anthology on code-mixed hate speech and writing style classification, plus accepted shared-task working notes."
         />
 
         <div className="mt-14 space-y-4">
