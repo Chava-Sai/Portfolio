@@ -24,7 +24,7 @@ import {
  * skeleton is scaled to Inter's measured S (40.14 x 53.90 ink, ~9.5 stem) so
  * the reveal follows the letter rather than cutting across it.
  *
- * 2.1s end to end.
+ * 2.17s to the zoom landing, then the page crossfades in behind it.
  */
 
 type Pt = readonly [number, number];
@@ -58,12 +58,13 @@ const DOT_VAR = [
 ];
 
 const T_DRAW = 400;
-const T_OUT = 1600;
-const T_DONE = 2100;
+const T_OUT = 1580;
+const T_DONE = 2170;
 const DRAW_MS = 900;
 
-/** Centre of the right S inside the viewBox: where the camera goes. */
-const ZOOM_ORIGIN = "65.7% 50%";
+/** The camera goes straight through the middle of the mark, so the two S's
+ *  part evenly around it instead of the whole thing sliding off to one side. */
+const ZOOM_ORIGIN = "50% 50%";
 
 const toPath = (p: readonly Pt[]) =>
   `M ${p[0][0]},${p[0][1]} C ${p[1][0]},${p[1][1]} ${p[2][0]},${p[2][1]} ${p[3][0]},${p[3][1]} ` +
@@ -162,17 +163,15 @@ export function LoadingScreen() {
         <motion.div
           key="loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.3, ease: "easeInOut" } }}
+          exit={{ opacity: 0, transition: { duration: 0.32, ease: "easeInOut" } }}
           className="fixed inset-0 z-[200] flex items-center justify-center"
           aria-hidden="true"
         >
-          {/* The backdrop clears first, so the page is already behind the mark
-              as the camera falls through it. */}
-          <motion.div
-            className="absolute inset-0 bg-background"
-            animate={{ opacity: phase === "out" ? 0 : 1 }}
-            transition={{ duration: 0.42, ease: "easeOut" }}
-          />
+          {/* Opaque for the whole loader. It used to clear as the zoom
+              started, which let the page appear underneath while the mark was
+              still growing - the page has to arrive after the zoom, not
+              during it. The reveal is the exit crossfade below. */}
+          <div className="absolute inset-0 bg-background" />
 
           <motion.div
             className="relative"
@@ -183,9 +182,9 @@ export function LoadingScreen() {
                 : { scale: 1, opacity: 1, filter: "blur(0px)" }
             }
             transition={{
-              scale: { duration: 0.64, ease: [0.45, 0, 0.75, 0.2] },
-              opacity: { duration: 0.34, delay: 0.28, ease: "easeIn" },
-              filter: { duration: 0.6 },
+              scale: { duration: 0.58, ease: [0.45, 0, 0.75, 0.2] },
+              opacity: { duration: 0.28, delay: 0.3, ease: "easeIn" },
+              filter: { duration: 0.55 },
             }}
           >
             <svg viewBox="-70 -40 140 80" width={140} height={80} fill="none">
