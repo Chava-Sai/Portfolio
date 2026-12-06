@@ -178,13 +178,22 @@ export function LoadingScreen() {
             style={{ transformOrigin: ZOOM_ORIGIN }}
             animate={
               phase === "out"
-                ? { scale: 11, opacity: 0, filter: "blur(1.2px)" }
+                ? {
+                    scale: 11,
+                    opacity: 0,
+                    filter: ["blur(0px)", "blur(0px)", "blur(0.35px)"],
+                  }
                 : { scale: 1, opacity: 1, filter: "blur(0px)" }
             }
             transition={{
               scale: { duration: 0.58, ease: [0.45, 0, 0.75, 0.2] },
               opacity: { duration: 0.28, delay: 0.3, ease: "easeIn" },
-              filter: { duration: 0.55 },
+              // filter resolves in local space, before transform, so the
+              // blur radius is multiplied by scale. Keep it at 0 while the
+              // mark is still readable and let a whisper in at the end -
+              // 0.35px here is ~4px on screen at 11x, which softens the
+              // handoff without the type ever looking out of focus.
+              filter: { duration: 0.58, times: [0, 0.68, 1], ease: "linear" },
             }}
           >
             <svg viewBox="-70 -40 140 80" width={140} height={80} fill="none">
