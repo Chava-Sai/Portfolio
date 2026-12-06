@@ -51,9 +51,10 @@ const S_X = [-21.96, 21.96];
 const TEXT_DX = -1.42;
 const BASELINE_Y = 26.14;
 
-const DOT_COLOR = [
-  ["#818cf8", "#c084fc"],
-  ["#f0abfc", "#fcd34d"],
+/** Theme-aware, so the mark stays legible when the site is in light mode. */
+const DOT_VAR = [
+  ["--grad-dot-1", "--grad-dot-2"],
+  ["--grad-dot-3", "--grad-dot-4"],
 ];
 
 const T_DRAW = 400;
@@ -190,9 +191,9 @@ export function LoadingScreen() {
             <svg viewBox="-70 -40 140 80" width={140} height={80} fill="none">
               <defs>
                 <linearGradient id="ss-grad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#a5b4fc" />
-                  <stop offset="50%" stopColor="#f0abfc" />
-                  <stop offset="100%" stopColor="#fcd34d" />
+                  <stop offset="0%" style={{ stopColor: "var(--grad-accent-1)" }} />
+                  <stop offset="50%" style={{ stopColor: "var(--grad-accent-2)" }} />
+                  <stop offset="100%" style={{ stopColor: "var(--grad-accent-3)" }} />
                 </linearGradient>
 
                 {/* The reveal: a stroke wide enough to cover the stem, run
@@ -250,7 +251,7 @@ export function LoadingScreen() {
                     key={`dot-${letter}-${half}`}
                     table={tbl}
                     dx={dx}
-                    colour={DOT_COLOR[letter][half]}
+                    colour={`var(${DOT_VAR[letter][half]})`}
                     progress={progress[letter]}
                     drawing={drawing}
                     delay={(letter * 2 + half) * 0.07}
@@ -288,7 +289,11 @@ function Dot({
 
   return (
     <motion.g
-      style={{ x, y, filter: `drop-shadow(0 0 6px ${colour}55)` }}
+      style={{
+        x,
+        y,
+        filter: `drop-shadow(0 0 6px color-mix(in srgb, ${colour} 38%, transparent))`,
+      }}
       initial={{ opacity: 0 }}
       animate={{ opacity: drawing ? [1, 1, 0] : 1 }}
       transition={

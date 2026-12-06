@@ -123,7 +123,7 @@ export function About() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3 w-3 text-amber-300" />
+                  <MapPin className="h-3 w-3 text-amber-600 dark:text-amber-300" />
                   Bengaluru, India
                 </span>
                 <span className="text-foreground/80">Boston University</span>
@@ -148,7 +148,7 @@ export function About() {
               <Sparkle density={0.3} className="opacity-50" />
               <div className="relative">
                 <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                  <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
                   Currently exploring
                 </div>
                 <ul className="space-y-2 text-sm">
@@ -166,7 +166,7 @@ export function About() {
               <Sparkle density={0.3} className="opacity-50" />
               <div className="relative">
                 <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  <FlaskConical className="h-3.5 w-3.5 text-indigo-300" />
+                  <FlaskConical className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
                   In flight
                 </div>
                 <ul className="space-y-2.5">

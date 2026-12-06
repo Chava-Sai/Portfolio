@@ -295,8 +295,10 @@ function Terminal() {
             if (l.kind === "prompt")
               return (
                 <div key={idx} className="text-foreground">
-                  <span className="text-emerald-400">➜</span>{" "}
-                  <span className="text-indigo-300">~/portfolio</span>{" "}
+                  <span className="text-emerald-600 dark:text-emerald-400">➜</span>{" "}
+                  <span className="text-indigo-600 dark:text-indigo-300">
+                    ~/portfolio
+                  </span>{" "}
                   <span className="text-muted-foreground">$</span> <span>{l.cmd}</span>
                 </div>
               );

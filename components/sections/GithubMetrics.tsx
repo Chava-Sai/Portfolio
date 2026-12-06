@@ -105,7 +105,7 @@ export function GithubMetrics() {
               <Sparkle density={0.25} hue={265} className="opacity-40" />
               <div className="relative">
                 <div className="mb-3.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  <GitBranch className="h-3.5 w-3.5 text-indigo-300" />
+                  <GitBranch className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
                   Pinned repositories
                 </div>
                 <ul className="space-y-2">

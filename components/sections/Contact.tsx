@@ -199,7 +199,8 @@ export function Contact() {
 
                 <div className="mt-auto rounded-xl border border-border-strong/70 bg-background/60 p-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
                   <p>
-                    <span className="text-emerald-400">$</span> say --hello
+                    <span className="text-emerald-600 dark:text-emerald-400">$</span> say
+                    --hello
                   </p>
                   <p className="mt-1">
                     <span className="text-foreground">recruiters</span> — fastest reply
@@ -254,14 +255,14 @@ export function Contact() {
               {/* Prompt line */}
               <div className="relative border-b border-border-strong/40 px-7 py-3 font-mono text-[12px] leading-relaxed">
                 <div>
-                  <span className="text-emerald-400">➜</span>{" "}
-                  <span className="text-indigo-300">~/contact</span>{" "}
+                  <span className="text-emerald-600 dark:text-emerald-400">➜</span>{" "}
+                  <span className="text-indigo-600 dark:text-indigo-300">~/contact</span>{" "}
                   <span className="text-muted-foreground">$</span>{" "}
                   <span className="text-foreground">./compose-message --to sai</span>
                 </div>
                 <div className="text-muted-foreground">
-                  <span className="text-fuchsia-300">[info]</span> opening secure channel
-                  · awaiting input
+                  <span className="text-fuchsia-600 dark:text-fuchsia-300">[info]</span>{" "}
+                  opening secure channel · awaiting input
                   <span className="ml-1 inline-block h-3 w-1.5 -translate-y-[1px] animate-caret-blink bg-foreground align-middle" />
                 </div>
               </div>

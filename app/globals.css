@@ -22,10 +22,34 @@
     --ring: 240 10% 4%;
     --grid-line: 240 6% 90%;
     --shadow: 240 30% 20%;
+
+    /* Accent gradient stops. The dark theme's pastels are tuned for a
+       near-black background; on white they wash out to the point where a
+       heading is hard to read, so the light theme takes the deeper end of
+       the same hues. */
+    --grad-accent-1: #4f46e5;
+    --grad-accent-2: #c026d3;
+    --grad-accent-3: #d97706;
+    --grad-aurora-1: #2563eb;
+    --grad-aurora-2: #7c3aed;
+    --grad-dot-1: #4f46e5;
+    --grad-dot-2: #9333ea;
+    --grad-dot-3: #c026d3;
+    --grad-dot-4: #d97706;
     --radius: 0.75rem;
   }
 
   .dark {
+    --grad-accent-1: #a5b4fc;
+    --grad-accent-2: #f0abfc;
+    --grad-accent-3: #fcd34d;
+    --grad-aurora-1: #60a5fa;
+    --grad-aurora-2: #a78bfa;
+    --grad-dot-1: #818cf8;
+    --grad-dot-2: #c084fc;
+    --grad-dot-3: #f0abfc;
+    --grad-dot-4: #fcd34d;
+
     --background: 240 10% 4%;
     --foreground: 0 0% 98%;
     --card: 240 10% 7%;
@@ -241,7 +265,12 @@
   }
 
   .text-gradient-accent {
-    background: linear-gradient(90deg, #a5b4fc 0%, #f0abfc 50%, #fcd34d 100%);
+    background: linear-gradient(
+      90deg,
+      var(--grad-accent-1) 0%,
+      var(--grad-accent-2) 50%,
+      var(--grad-accent-3) 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -250,11 +279,11 @@
   .text-gradient-aurora {
     background: linear-gradient(
       90deg,
-      #60a5fa 0%,
-      #a78bfa 25%,
-      #f0abfc 50%,
-      #fcd34d 75%,
-      #60a5fa 100%
+      var(--grad-aurora-1) 0%,
+      var(--grad-aurora-2) 25%,
+      var(--grad-accent-2) 50%,
+      var(--grad-accent-3) 75%,
+      var(--grad-aurora-1) 100%
     );
     background-size: 200% 100%;
     -webkit-background-clip: text;

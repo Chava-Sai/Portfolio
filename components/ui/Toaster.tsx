@@ -65,7 +65,7 @@ export function Toaster() {
             {t.variant === "error" ? (
               <XCircle className="mt-0.5 h-4 w-4 flex-none text-red-400" />
             ) : (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-emerald-600 dark:text-emerald-400" />
             )}
             <div className="flex-1">
               <p className="text-sm font-medium">{t.title}</p>
